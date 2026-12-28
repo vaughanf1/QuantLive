@@ -48,6 +48,8 @@ def setup_logging(log_level: str = "INFO", json_output: bool = False) -> None:
             sys.stderr,
             level=log_level.upper(),
             serialize=True,
+            diagnose=False,
+            backtrace=False,
         )
     else:
         logger.add(
@@ -60,6 +62,8 @@ def setup_logging(log_level: str = "INFO", json_output: bool = False) -> None:
                 "<level>{message}</level>"
             ),
             colorize=True,
+            diagnose=False,
+            backtrace=False,
         )
 
     # Intercept all stdlib logging and route through loguru
